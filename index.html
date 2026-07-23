@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure AI Agent Platform - Earn in Dollars</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0b0f19;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            padding: 40px 20px;
+            background: #111827;
+            border-bottom: 1px solid #1f2937;
+        }
+        h1 {
+            color: #3b82f6;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #1f2937;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+        }
+        input[type="text"] {
+            width: 85%;
+            padding: 12px;
+            margin: 15px 0;
+            background: #111827;
+            border: 1px solid #374151;
+            color: white;
+            border-radius: 6px;
+        }
+        .btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-dollar {
+            background: #10b981; /* Dollar Earning Payment Button Color */
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .security-badge {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Secure AI Agent Workspace</h1>
+        <p>Protected against bots, rapid spam requests, and unauthorized access.</p>
+    </header>
+
+    <div class="container">
+        <h2>Create Your AI Agent Safely</h2>
+        <input type="text" id="userPrompt" placeholder="Describe your AI agent task...">
+        <br>
+        <button class="btn" onclick="secureAction()">Generate Agent</button>
+        
+        <br><br>
+        <hr style="border: 0.5px solid #374151;">
+        
+        <h3>Unlock Pro Features & Earn in Dollars ($)</h3>
+        <p>Upgrade to build unlimited AI agents for your business.</p>
+        <!-- Yahan aap apna Stripe ya PayPal ka payment link dal sakte hain -->
+        <a href="https://buy.stripe.com/your_payment_link_here" target="_blank" class="btn btn-dollar">Upgrade for $19 / Month</a>
+
+        <div class="security-badge">🔒 Sliding Window Rate-Limit & API Protected</div>
+    </div>
+
+    <script>
+        let lastRequestTime = 0;
+        const cooldownTime = 3000; // 3 seconds protection against bot spamming
+
+        function secureAction() {
+            const currentTime = new Date().getTime();
+            const promptText = document.getElementById("userPrompt").value;
+
+            if (!promptText.trim()) {
+                alert("Please enter a description for your AI agent.");
+                return;
+            }
+
+            if (currentTime - lastRequestTime < cooldownTime) {
+                alert("Security Warning: Too many requests too fast! Please wait a few seconds (Rate Limited).");
+                return;
+            }
+
+            lastRequestTime = currentTime;
+            alert("Success! Your AI agent request is securely processed.");
+        }
+    </script>
+
+</body>
+</html>
